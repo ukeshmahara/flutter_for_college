@@ -10,9 +10,40 @@ class StackLayoutScreen extends StatelessWidget {
         title: const Text('Stack Layout'),
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
       ),
-      body: const Center(
-        child: Text('stack layout', style: TextStyle(fontSize: 24)),
-      ),
+      body: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Container(
+            height: 400,
+            width: 400,
+            color: Colors.amber,
+            child: const Text('I am first container'),
+          ),
+          Positioned(
+            top: 1,
+            right: 200,
+            child: Container(
+              height: 100,
+              width: 100,
+              color: Colors.green,
+              child: const Text('I am Second container'),
+            ),
+          ),
+          Positioned(
+            bottom: -20,
+            left: 1,
+            child: Container(
+              height: 100 ,
+              width: 100,
+              color: Colors.red,
+              child: const Text('I am third container'),
+            ),
+        
+          )
+          
+
+        ],
+      )
     );
   }
 }
